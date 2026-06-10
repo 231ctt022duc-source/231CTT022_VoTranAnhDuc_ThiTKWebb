@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - Sunshine Coffee</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">☕ Sunshine Coffee</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="thuc-don.html">Thực đơn</a></li>
+                <li><a href="lien-he.html" class="active">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="contact-container">
+        <h2>Liên Hệ Với Chúng Tôi</h2>
+        <div class="contact-box">
+            <div class="contact-info">
+                <p><strong>📍 Địa chỉ:</strong> Tuy Hòa - Phú Yên</p>
+                <p><strong>📞 Số điện thoại:</strong> 0909 999 999</p>
+                <p><strong>✉️ Email:</strong> sunshinecoffee@gmail.com</p>
+            </div>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Đã gửi liên hệ!');">
+                <input type="text" placeholder="Tên của bạn" required>
+                <input type="email" placeholder="Email" required>
+                <textarea placeholder="Lời nhắn của bạn..." rows="4" required></textarea>
+                <button type="submit">Gửi tin nhắn</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>Email: sunshinecoffee@gmail.com | SĐT: 0909 999 999</p>
+        <p>Tuy Hòa - Phú Yên</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thực đơn - Sunshine Coffee</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">☕ Sunshine Coffee</div>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+                <li><a href="thuc-don.html" class="active">Thực đơn</a></li>
+                <li><a href="lien-he.html">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="main-layout" id="products">
+        <div class="menu-area">
+            <h2>Menu Đồ Uống</h2>
+
+            <div class="filter-box">
+                <button onclick="filterProducts('all')">Tất cả</button>
+                <button onclick="filterProducts('coffee')">Cà phê</button>
+                <button onclick="filterProducts('tea')">Trà</button>
+                <button onclick="filterProducts('milktea')">Trà sữa</button>
+                <button onclick="filterProducts('juice')">Nước ép</button>
+                <button onclick="filterProducts('iceblend')">Đá xay</button>
+                
+                <input type="text" id="searchInput" placeholder="Tìm đồ uống..." onkeyup="searchProducts()">
+            </div>
+
+            <div id="productGrid" class="product-grid">
+            </div>
+        </div>
+
+        <aside class="cart-sidebar">
+            <h2>🛒 Giỏ Hàng</h2>
+            <div id="cartItems"></div>
+            
+            <div class="cart-footer">
+                <h3 id="totalMoney">Tổng: 0đ</h3>
+                
+                <div class="option-group" style="border-bottom: none; margin-bottom: 10px; padding-bottom: 0; margin-top: 15px;">
+                    <label style="font-weight: 700; color: #5d4037; display: block; margin-bottom: 8px;">Phương thức thanh toán:</label>
+                    <div style="display: block;">
+                        <label style="font-weight: normal; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                            <input type="radio" name="paymentMethod" value="COD" checked onchange="toggleQRSection()"> Tiền mặt khi nhận hàng (COD)
+                        </label>
+                        <label style="font-weight: normal; cursor: pointer; display: flex; align-items: center; gap: 8px; margin-top: 6px;">
+                            <input type="radio" name="paymentMethod" value="QR" onchange="toggleQRSection()"> Chuyển khoản qua mã QR
+                        </label>
+                    </div>
+                </div>
+
+                <div id="qrPaymentSection" style="display: none; text-align: center; background: #fdfbf7; padding: 15px; border-radius: 12px; border: 1px dashed #d17a39; margin-bottom: 15px;">
+                    <p style="font-size: 13px; font-weight: bold; color: #5d4037; margin-bottom: 8px;">Mở App Ngân Hàng Để Quét Mã</p>
+                    
+                    <img id="qrCodeImg" src="" alt="Mã QR Thanh Toán" style="width: 100%; max-width: 200px; height: auto; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    
+                    <p style="font-size: 14px; color: #2e7d32; margin-top: 8px; font-weight: bold;">
+                        Số tiền cần nhập: <span id="qrAmountDisplay" style="color: #d17a39;">0đ</span>
+                    </p>
+                    <p style="font-size: 12px; color: #795548; margin-top: 4px; line-height: 1.4;">Nội dung CK: <strong id="qrContent" style="color: #6f4e37;">SSCF12345</strong></p>
+                </div>
+
+                <button class="checkout-btn" onclick="checkout()">Xác Nhận Đặt Hàng</button>
+            </div>
+        </aside>
+    </section>
+
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="">
+            <h2 id="modalName"></h2>
+            <h3 id="modalPrice"></h3>
+
+            <div class="option-group">
+                <label for="size">Size</label>
+                <select id="size">
+                    <option value="0">S</option>
+                    <option value="5000">M (+5.000đ)</option>
+                    <option value="10000">L (+10.000đ)</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label>Đá</label>
+                <select>
+                    <option>Ít đá</option>
+                    <option>Vừa</option>
+                    <option>Nhiều đá</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label>Đường</label>
+                <select>
+                    <option>Ít đường</option>
+                    <option>Vừa</option>
+                    <option>Nhiều đường</option>
+                </select>
+            </div>
+
+            <div class="option-group">
+                <label>Topping</label>
+                <div>
+                    <input type="checkbox" id="tranChau">
+                    <label for="tranChau">Trân châu (+5.000đ)</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="kemCheese">
+                    <label for="kemCheese">Kem Cheese (+10.000đ)</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="whipping">
+                    <label for="whipping">Whipping (+8.000đ)</label>
+                </div>
+            </div>
+
+            <div class="option-group">
+                <label for="quantity">Số lượng</label>
+                <input type="number" id="quantity" value="1" min="1">
+            </div>
+
+            <button class="add-btn" onclick="addToCart()">Thêm Vào Giỏ</button>
+        </div>
+    </div>
+
+    <div id="toastContainer" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;"></div>
+
+    <footer>
+        <p>Email: sunshinecoffee@gmail.com | SĐT: 0909 999 999</p>
+        <p>Tuy Hòa - Phú Yên</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+   
+</body>
+</html>
